@@ -27,5 +27,5 @@
 - All visible text is Czech; `<html lang="cs">`.
 - Only external resource: Google Fonts.
 - No photos yet; the hero shows names only.
-- Palette: cream background, vínová accent; švestková, olivová, hnědá, prašná modrá.
+- Black and white look; the wedding palette (vínová, švestková, olivová, hnědá, prašná modrá) appears only in the dress code.
 - No guest data in this repo (it is public).
