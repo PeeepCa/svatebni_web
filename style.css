@@ -122,9 +122,18 @@ a { color: var(--vinova); }
 
 /* Psací reveal rukopisných slov (D3) */
 .script { display: inline-block; padding: .15em .3em; }
-.script.ceka { clip-path: inset(0 100% 0 0); }
-.script.kresli { clip-path: inset(0 0 0 0); transition: clip-path 1.4s cubic-bezier(.65,0,.35,1); }
+.script.ceka {
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.script.kresli { -webkit-mask-position: 0 0; mask-position: 0 0; transition: -webkit-mask-position 1.4s cubic-bezier(.65,0,.35,1), mask-position 1.4s cubic-bezier(.65,0,.35,1); }
 @media (prefers-reduced-motion: reduce) {
-  .script.ceka { clip-path: none; }
+  .script.ceka { -webkit-mask-image: none; mask-image: none; }
   .script.kresli { transition: none; }
 }
