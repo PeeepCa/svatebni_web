@@ -57,6 +57,18 @@ case "$1" in
     check "script.js uses setInterval" grep -q 'setInterval' script.js
     finish
     ;;
+  detaily)
+    check 'index.html has id="detaily"' grep -q 'id="detaily"' index.html
+    for t in "Barborská 51" "Kutná Hora" "Obřad" "Smíškova" "Kutná Hora město"; do
+      check "index.html has text $t" grep -q "$t" index.html
+    done
+    check "index.html has map link" grep -qE 'mapy\.cz|google\.com/maps' index.html
+    for i in program doprava ubytovani; do
+      check "index.html has id=\"$i\"" grep -q "id=\"$i\"" index.html
+    done
+    check "index.html has at least 5 <li" test "$(grep -c '<li' index.html)" -ge 5
+    finish
+    ;;
   *)
     echo "Unknown check: $1" >&2
     exit 2
