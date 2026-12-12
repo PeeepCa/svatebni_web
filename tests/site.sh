@@ -115,6 +115,21 @@ case "$1" in
     fi
     finish
     ;;
+  appsscript)
+    check "apps-script/Code.gs exists" test -f apps-script/Code.gs
+    check "Code.gs has doPost(e)" grep -qF 'function doPost(e)' apps-script/Code.gs
+    check "Code.gs uses appendRow(" grep -qF 'appendRow(' apps-script/Code.gs
+    for f in jmeno ucast pocet strava poznamka; do
+      check "Code.gs has field $f" grep -q "$f" apps-script/Code.gs
+    done
+    check "Code.gs has no spreadsheet id url" bash -c '! grep -q "spreadsheets/d/" apps-script/Code.gs'
+    check "docs/RSVP.md exists" test -f docs/RSVP.md
+    check "RSVP.md mentions Nasadit or Deploy" grep -qE 'Nasadit|Deploy' docs/RSVP.md
+    check "RSVP.md mentions data-endpoint" grep -q 'data-endpoint' docs/RSVP.md
+    check "RSVP.md mentions Anyone or Kdokoli" grep -qE 'Anyone|Kdokoli' docs/RSVP.md
+    check "Code.gs neutralises formulas (prefixes ' to values starting with = + - @)" grep -qF '/^[=+\-@]/' apps-script/Code.gs
+    finish
+    ;;
   *)
     echo "Unknown check: $1" >&2
     exit 2
