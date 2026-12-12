@@ -30,7 +30,7 @@ case "$1" in
     ;;
   hero)
     check "index.html links Google Fonts Cormorant Garamond" grep -q 'fonts.googleapis.com[^"]*Cormorant+Garamond' index.html
-    check "index.html links Google Fonts Pinyon Script" grep -q 'fonts.googleapis.com[^"]*Pinyon+Script' index.html
+    check "index.html links Google Fonts WindSong" grep -q 'fonts.googleapis.com[^"]*WindSong' index.html
     for sel in '^body' '^section' '^h2' '^\.script'; do
       check "style.css has rule $sel" grep -q "$sel" style.css
     done
@@ -128,6 +128,15 @@ case "$1" in
     check "RSVP.md mentions data-endpoint" grep -q 'data-endpoint' docs/RSVP.md
     check "RSVP.md mentions Anyone or Kdokoli" grep -qE 'Anyone|Kdokoli' docs/RSVP.md
     check "Code.gs neutralises formulas (prefixes ' to values starting with = + - @)" grep -qF '/^[=+\-@]/' apps-script/Code.gs
+    finish
+    ;;
+  fonts)
+    check "fonts link has Bodoni+Moda" grep -q 'fonts.googleapis.com[^"]*Bodoni+Moda' index.html
+    check "fonts link has WindSong" grep -q 'fonts.googleapis.com[^"]*WindSong' index.html
+    check "index.html has no Pinyon" bash -c '! grep -q Pinyon index.html'
+    check "style.css has no Pinyon" bash -c '! grep -q Pinyon style.css'
+    check ".script uses WindSong" grep -qE "^\.script \{[^}]*WindSong" style.css
+    check "h1, h2, h3 rule uses Bodoni Moda" bash -c "grep -E '^h1, h2, h3' style.css | grep -q 'Bodoni Moda'"
     finish
     ;;
   kontakt)
