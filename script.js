@@ -47,7 +47,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         pozorovatel.unobserve(z.target);
       }
     });
-  }, { threshold: 0.6 });
+  }, { rootMargin: '0px 0px -15% 0px' });
   document.querySelectorAll('.script').forEach((el) => {
     el.classList.add('ceka');
     pozorovatel.observe(el.parentElement);
