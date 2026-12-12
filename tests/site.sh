@@ -28,6 +28,22 @@ case "$1" in
     check "script.js exists" test -f script.js
     finish
     ;;
+  hero)
+    check "index.html links Google Fonts Cormorant Garamond" grep -q 'fonts.googleapis.com[^"]*Cormorant+Garamond' index.html
+    check "index.html links Google Fonts Pinyon Script" grep -q 'fonts.googleapis.com[^"]*Pinyon+Script' index.html
+    for sel in '^body' '^section' '^h2' '^\.script'; do
+      check "style.css has rule $sel" grep -q "$sel" style.css
+    done
+    check 'index.html has id="uvod"' grep -q 'id="uvod"' index.html
+    check "index.html has <nav>" grep -q '<nav' index.html
+    for a in detaily pribeh dress-code faq rsvp; do
+      check "index.html has href=\"#$a\"" grep -q "href=\"#$a\"" index.html
+    done
+    for t in "Miška" "Pepa" "se berou" "19. června 2027" "GASK Kutná Hora"; do
+      check "index.html has text $t" grep -q "$t" index.html
+    done
+    finish
+    ;;
   *)
     echo "Unknown check: $1" >&2
     exit 2
