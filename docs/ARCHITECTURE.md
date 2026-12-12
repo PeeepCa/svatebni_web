@@ -1,30 +1,24 @@
 # Architecture
 
+Czech wedding site for Miška a Pepa (19. 6. 2027, GASK Kutná Hora) on GitHub Pages.
+
 ## Directory layout
 ```
-CLAUDE.md              agent rules + constraints
-docs/ARCHITECTURE.md   system picture (<250 words)
-docs/TASKS.md          atomic tasks, each with files + verify command
-docs/PROGRAM.md        loop an agent runs unattended
-.claude/agents/        agent roles
-.claude/skills/        spec-writer, plan-tasks, bugfix-repro
-scripts/check.sh       template self-check
-scripts/wt-new.sh      create worktree + branch for a task
-scripts/wt-done.sh     verify, merge, remove worktree
-scripts/wt-drop.sh     discard a failed task worktree
-scripts/test-wt.sh     offline tests for the worktree scripts
+index.html             one Czech page, sections with nav anchors
+style.css              minimalist look, wedding palette
+script.js              countdown, RSVP form submit
+apps-script/Code.gs    Google Apps Script: RSVP -> guest Sheet
+tests/site.sh          grep checks: `bash tests/site.sh <name>`
+docs/palette.jpg       dress-code palette reference
+docs/, .claude/, scripts/   agent workflow
 ```
 
 ## Core components
-- Rules (CLAUDE.md): the directives every agent follows.
-- Task list: single source of truth for state.
-- Agents: narrow roles; several read-only.
-- Skills: repeatable procedures (spec, plan, bugfix).
-- Worktree scripts: one task = one worktree = one branch `task/<id>`.
+- script.js: countdown from `data-date`; posts RSVP to `data-endpoint`.
+- Guest Sheet (private): the guest database.
 
 ## Data flow
-idea -> triage -> researcher -> spec-writer -> plan-tasks (approved) -> wt-new -> tester
--> implementer -> qa -> documenter -> verify -> reviewer -> wt-done -> main -> deployer
+RSVP form -> Apps Script -> guest Sheet row.
 
 ## Constraints
 - Bash and git only; no other dependencies.
@@ -35,4 +29,9 @@ idea -> triage -> researcher -> spec-writer -> plan-tasks (approved) -> wt-new -
 - Tasks whose `files:` lists overlap never run in parallel.
 - docs/TASKS.md is edited only on main.
 - Implementers never edit verify commands or their tests unless the task says so.
-- Project-specific constraints are added per project, never in the template.
+- Site is plain HTML, CSS and JS: no build step, no framework, no npm.
+- All visible text is Czech; `<html lang="cs">`.
+- Only external resource: Google Fonts.
+- No photos yet; the hero shows names only.
+- Palette: cream background, vínová accent; švestková, olivová, hnědá, prašná modrá.
+- No guest data in this repo (it is public).
