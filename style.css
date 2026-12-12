@@ -63,3 +63,9 @@ h2 {
 .se-berou { font-style: italic; font-size: 1.5rem; margin: 2rem 0 .5rem; }
 .datum { text-transform: uppercase; letter-spacing: .3em; margin: 0; }
 .misto { margin: .25rem 0 0; letter-spacing: .1em; }
+
+.odpocet { display: flex; justify-content: center; align-items: flex-start; gap: .4rem; }
+.odpocet > div { display: flex; flex-direction: column; align-items: center; min-width: 3.2rem; }
+.cislo { font-size: clamp(2rem, 9vw, 4.5rem); font-weight: 300; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
+.popis { font-size: .7rem; text-transform: uppercase; letter-spacing: .2em; color: var(--svestkova); }
+.dvojtecka { font-size: clamp(2rem, 9vw, 4.5rem); font-weight: 300; line-height: 1.1; color: var(--vinova); }

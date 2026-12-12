@@ -44,6 +44,19 @@ case "$1" in
     done
     finish
     ;;
+  countdown)
+    check 'index.html has id="odpocet"' grep -q 'id="odpocet"' index.html
+    check 'index.html has data-date="2027-06-19"' grep -q 'data-date="2027-06-19"' index.html
+    for t in "Do svatby zbývá" "dní" "hodin" "minut" "sekund"; do
+      check "index.html has text $t" grep -q "$t" index.html
+    done
+    for u in dny hodiny minuty sekundy; do
+      check "index.html has data-unit=\"$u\"" grep -q "data-unit=\"$u\"" index.html
+    done
+    check "script.js reads data-date" grep -qE 'data-date|dataset\.date' script.js
+    check "script.js uses setInterval" grep -q 'setInterval' script.js
+    finish
+    ;;
   *)
     echo "Unknown check: $1" >&2
     exit 2
