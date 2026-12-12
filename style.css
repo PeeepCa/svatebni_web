@@ -80,3 +80,4 @@ h2 {
 .harmonogram li:last-child { border-bottom: 1px solid var(--svestkova); }
 .harmonogram .cas { display: block; color: var(--vinova); font-weight: 600; letter-spacing: .1em; }
 .poznamka { font-style: italic; color: var(--svestkova); }
+a { color: var(--vinova); }
