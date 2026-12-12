@@ -110,8 +110,8 @@ a { color: var(--vinova); }
 #rsvp .script { color: var(--krem); }
 #rsvp form { text-align: left; max-width: 520px; }
 #rsvp label, #rsvp legend { display: block; margin: 1.5rem 0 0; text-transform: uppercase; letter-spacing: .12em; font-size: .9rem; }
-#rsvp fieldset { border: 0; padding: 0; margin: 0; }
-#rsvp fieldset label { text-transform: none; letter-spacing: 0; font-size: 1.15rem; margin: .4rem 0 0; }
+#rsvp fieldset { border: 0; padding: 0; margin: 1.5rem 0 0; }
+#rsvp fieldset label { text-transform: none; letter-spacing: 0; font-size: 1.15rem; margin: .4rem 0 0; accent-color: var(--krem); }
 #rsvp input[type="text"], #rsvp input[type="number"], #rsvp textarea { display: block; width: 100%; box-sizing: border-box; background: transparent; border: 0; border-bottom: 1px solid var(--krem); color: var(--krem); font: inherit; padding: .4rem 0; border-radius: 0; }
 #rsvp ::placeholder { color: var(--krem); opacity: .55; }
 #rsvp .tlacitko { background: transparent; color: var(--krem); border-color: var(--krem); font-family: inherit; cursor: pointer; margin-top: 2rem; }
