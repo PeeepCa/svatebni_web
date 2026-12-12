@@ -30,7 +30,7 @@ case "$1" in
     ;;
   hero)
     check "index.html links Google Fonts Cormorant Garamond" grep -q 'fonts.googleapis.com[^"]*Cormorant+Garamond' index.html
-    check "index.html links Google Fonts Pinyon Script" grep -q 'fonts.googleapis.com[^"]*Pinyon+Script' index.html
+    check "index.html links Google Fonts WindSong" grep -q 'fonts.googleapis.com[^"]*WindSong' index.html
     for sel in '^body' '^section' '^h2' '^\.script'; do
       check "style.css has rule $sel" grep -q "$sel" style.css
     done
@@ -130,8 +130,29 @@ case "$1" in
     check "Code.gs neutralises formulas (prefixes ' to values starting with = + - @)" grep -qF '/^[=+\-@]/' apps-script/Code.gs
     finish
     ;;
+  fonts)
+    check "fonts link has Bodoni+Moda" grep -q 'fonts.googleapis.com[^"]*Bodoni+Moda' index.html
+    check "fonts link has WindSong" grep -q 'fonts.googleapis.com[^"]*WindSong' index.html
+    check "index.html has no Pinyon" bash -c '! grep -q Pinyon index.html'
+    check "style.css has no Pinyon" bash -c '! grep -q Pinyon style.css'
+    check ".script uses WindSong" grep -qE "^\.script \{[^}]*WindSong" style.css
+    check "h1, h2, h3 rule uses Bodoni Moda" bash -c "grep -E '^h1, h2, h3' style.css | grep -q 'Bodoni Moda'"
+    finish
+    ;;
   kontakt)
     check ".kontakty keeps auto side margins" grep -qE "^\.kontakty \{[^}]*margin: 1\.5rem auto;" style.css
+    finish
+    ;;
+  animace)
+    check "script.js uses IntersectionObserver" grep -q 'IntersectionObserver' script.js
+    check "script.js selects .script words" grep -qE "querySelectorAll\(['\"]\.script['\"]\)" script.js
+    check "style.css has clip-path" grep -q 'clip-path' style.css
+    check "style.css has prefers-reduced-motion" grep -q 'prefers-reduced-motion' style.css
+    check "style.css has hidden inset(0 100% 0 0)" grep -qF 'inset(0 100% 0 0)' style.css
+    check "style.css has revealed inset" grep -qE 'inset\(0( 0 0 0)?\)' style.css
+    if command -v node >/dev/null 2>&1; then
+      check "script.js passes node --check" node --check script.js
+    fi
     finish
     ;;
   *)
