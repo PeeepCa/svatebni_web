@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Usage: bash tests/site.sh <name>   (run from repo root)
+fail=0
+check() {
+  local desc="$1"; shift
+  if ! "$@" >/dev/null 2>&1; then
+    echo "FAIL: $desc"
+    fail=1
+  fi
+}
+finish() {
+  if [ "$fail" -eq 0 ]; then echo PASS; exit 0; fi
+  exit 1
+}
+
+case "$1" in
+  skeleton)
+    check "index.html exists" test -f index.html
+    check 'index.html has <html lang="cs">' grep -q '<html lang="cs">' index.html
+    check "index.html has meta charset utf-8" grep -qi '<meta charset="utf-8">' index.html
+    check "index.html has viewport meta" grep -q '<meta name="viewport"' index.html
+    check "index.html links style.css" grep -q '<link rel="stylesheet" href="style.css">' index.html
+    check "index.html loads script.js" grep -q '<script src="script.js"' index.html
+    check "style.css exists" test -f style.css
+    for v in krem vinova svestkova olivova hneda modra; do
+      check "style.css defines --$v" grep -q -- "--$v:" style.css
+    done
+    check "script.js exists" test -f script.js
+    finish
+    ;;
+  *)
+    echo "Unknown check: $1" >&2
+    exit 2
+    ;;
+esac
