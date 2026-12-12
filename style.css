@@ -119,3 +119,12 @@ a { color: var(--vinova); }
 #rsvp .tlacitko:hover { background: var(--krem); color: var(--vinova); }
 #rsvp .tlacitko:disabled { opacity: .5; cursor: default; }
 #rsvp-chyba { margin-top: 1rem; text-align: center; }
+
+/* Psací reveal rukopisných slov (D3) */
+.script { display: inline-block; padding: .15em .3em; }
+.script.ceka { clip-path: inset(0 100% 0 0); }
+.script.kresli { clip-path: inset(0 0 0 0); transition: clip-path 1.4s cubic-bezier(.65,0,.35,1); }
+@media (prefers-reduced-motion: reduce) {
+  .script.ceka { clip-path: none; }
+  .script.kresli { transition: none; }
+}
