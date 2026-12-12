@@ -28,6 +28,13 @@ case "$1" in
     check "script.js exists" test -f script.js
     finish
     ;;
+  foto)
+    check "foto.jpg exists" test -f foto.jpg
+    check 'index.html has <img class="foto" src="foto.jpg"' grep -q '<img class="foto" src="foto.jpg" alt="[^"]\+"' index.html
+    check "style.css lays out #uvod as a grid" grep -q 'grid-template-columns' style.css
+    check "style.css styles .foto with object-fit" grep -q 'object-fit: cover' style.css
+    finish
+    ;;
   hero)
     check "index.html links Google Fonts Cormorant Garamond" grep -q 'fonts.googleapis.com[^"]*Cormorant+Garamond' index.html
     check "index.html links Google Fonts WindSong" grep -q 'fonts.googleapis.com[^"]*WindSong' index.html
