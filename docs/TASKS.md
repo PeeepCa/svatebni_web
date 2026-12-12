@@ -8,5 +8,5 @@
 - [x] T6: sections `#faq` (časté dotazy), `#dary` (svatební dary) and `#kontakt` | files: index.html, style.css, tests/site.sh | verify: `bash tests/site.sh faq` -> prints PASS, exit 0
 - [x] T7: `#rsvp` form (jméno, účast ano/ne, počet osob, strava/alergie, poznámka) posting to the URL in `data-endpoint`; shows a thank-you on success | files: index.html, style.css, script.js, tests/site.sh | verify: `bash tests/site.sh rsvp` -> prints PASS, exit 0
 - [x] T8: Google Apps Script that appends each RSVP as a row in the guest Sheet, plus setup steps | files: apps-script/Code.gs, docs/RSVP.md, tests/site.sh | verify: `bash tests/site.sh appsscript` -> prints PASS, exit 0
-- [ ] T10: centre the contact columns on desktop (`.kontakty` margin overrides `section > *` auto margins) | files: style.css, tests/site.sh | verify: `bash tests/site.sh kontakt` -> prints PASS, exit 0
+- [x] T10: centre the contact columns on desktop (`.kontakty` margin overrides `section > *` auto margins) | files: style.css, tests/site.sh | verify: `bash tests/site.sh kontakt` -> prints PASS, exit 0
 - [ ] T9: deploy: enable GitHub Pages from `main` root and check the site answers | files: none | verify: `curl -fsS https://peeepca.github.io/svatebni_web/ | grep -q Miška` -> exit 0
