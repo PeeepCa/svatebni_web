@@ -37,3 +37,19 @@ rsvpForm.addEventListener('submit', (e) => {
       tlacitko.disabled = false;
     });
 });
+
+// Rukopisná slova se při zobrazení "napíšou" zleva doprava.
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const pozorovatel = new IntersectionObserver((zaznamy) => {
+    zaznamy.forEach((z) => {
+      if (z.isIntersecting) {
+        z.target.querySelectorAll('.script').forEach((s) => s.classList.add('kresli'));
+        pozorovatel.unobserve(z.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -15% 0px' });
+  document.querySelectorAll('.script').forEach((el) => {
+    el.classList.add('ceka');
+    pozorovatel.observe(el.parentElement);
+  });
+}
