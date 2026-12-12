@@ -5,7 +5,11 @@ function doPost(e) {
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(['Čas', 'Jméno', 'Účast', 'Počet osob', 'Strava a alergie', 'Poznámka']);
   }
-  sheet.appendRow([new Date(), e.parameter.jmeno, e.parameter.ucast, e.parameter.pocet, e.parameter.strava, e.parameter.poznamka]);
+  var hodnoty = ['jmeno', 'ucast', 'pocet', 'strava', 'poznamka'].map(function (k) {
+    var v = String(e.parameter[k] || '');
+    return /^[=+\-@]/.test(v) ? "'" + v : v;
+  });
+  sheet.appendRow([new Date()].concat(hodnoty));
   lock.releaseLock();
   return ContentService.createTextOutput('ok');
 }

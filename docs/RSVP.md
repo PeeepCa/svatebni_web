@@ -14,6 +14,6 @@ Odpovědi hostů se ukládají jako řádky do Google tabulky.
 
 ## Poznámky
 
-- URL není tajná v pravém slova smyslu (kdokoli, kdo ji zná, by mohl poslat nesmysly), ale nesdílejte ji nikde jinde.
+- URL bude veřejně vidět v index.html (repozitář je veřejný), takže na ni může kdokoli něco poslat. Tabulka ale zůstává soukromá: skript běží pod vaším účtem a jen do ní připisuje řádky. Hodnoty začínající na =, +, - nebo @ skript uloží jako text, aby z nich nevznikl vzorec.
 - Když skript změníte, použijte **Nasadit → Spravovat nasazení** → upravit (ikona tužky) → **Nová verze**. URL zůstane stejná.
 - Tabulka zůstává soukromá, sdílená jen s Miškou a Pepou.
