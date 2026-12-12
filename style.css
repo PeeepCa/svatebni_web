@@ -97,9 +97,9 @@ a { color: var(--vinova); }
 .faq li:last-child { border-bottom: 1px solid var(--svestkova); }
 .faq summary { list-style: none; cursor: pointer; padding: 1rem 0; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; float: right; color: var(--vinova); }
+.faq summary::after { content: "+"; float: right; color: var(--vinova); font-size: 1.4rem; line-height: 1; }
 .faq details[open] summary::after { content: "–"; }
-.faq .cislo { color: var(--vinova); font-weight: 600; letter-spacing: .1em; margin-right: .8rem; }
+.faq .cislo { color: var(--vinova); font-weight: 600; letter-spacing: .1em; margin-right: .8rem; font-size: 1rem; line-height: inherit; }
 .faq p { margin: 0 0 1rem 2.6rem; }
 #dary { background: #E8DFD4; }
 .kontakty { display: flex; gap: 2rem; justify-content: center; margin: 1.5rem 0; }
