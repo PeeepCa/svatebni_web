@@ -69,3 +69,14 @@ h2 {
 .cislo { font-size: clamp(2rem, 9vw, 4.5rem); font-weight: 300; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
 .popis { font-size: .7rem; text-transform: uppercase; letter-spacing: .2em; color: var(--svestkova); }
 .dvojtecka { font-size: clamp(2rem, 9vw, 4.5rem); font-weight: 300; line-height: 1.1; color: var(--vinova); }
+
+.velke-datum { font-size: clamp(2rem, 8vw, 3.5rem); font-weight: 300; text-transform: uppercase; letter-spacing: .3em; color: var(--vinova); margin: 1rem auto .5rem; }
+.misto-nazev { font-size: 1.5rem; margin-bottom: 0; }
+.tlacitko { display: inline-block; padding: .7rem 2rem; border: 1px solid var(--vinova); color: var(--vinova); text-decoration: none; text-transform: uppercase; letter-spacing: .15em; font-size: .9rem; }
+.tlacitko:hover { background: var(--vinova); color: var(--krem); }
+#detaily h3 { text-transform: uppercase; font-weight: 400; letter-spacing: .12em; font-size: 1.6rem; color: var(--vinova); margin: 4rem auto 1rem; }
+.harmonogram { list-style: none; padding: 0; }
+.harmonogram li { padding: .8rem 0; border-top: 1px solid var(--svestkova); }
+.harmonogram li:last-child { border-bottom: 1px solid var(--svestkova); }
+.harmonogram .cas { display: block; color: var(--vinova); font-weight: 600; letter-spacing: .1em; }
+.poznamka { font-style: italic; color: var(--svestkova); }
