@@ -127,6 +127,7 @@ case "$1" in
     check "RSVP.md mentions Nasadit or Deploy" grep -qE 'Nasadit|Deploy' docs/RSVP.md
     check "RSVP.md mentions data-endpoint" grep -q 'data-endpoint' docs/RSVP.md
     check "RSVP.md mentions Anyone or Kdokoli" grep -qE 'Anyone|Kdokoli' docs/RSVP.md
+    check "Code.gs neutralises formulas (prefixes ' to values starting with = + - @)" grep -qF '/^[=+\-@]/' apps-script/Code.gs
     finish
     ;;
   *)
