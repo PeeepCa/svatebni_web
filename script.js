@@ -43,13 +43,13 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const pozorovatel = new IntersectionObserver((zaznamy) => {
     zaznamy.forEach((z) => {
       if (z.isIntersecting) {
-        z.target.classList.add('kresli');
+        z.target.querySelectorAll('.script').forEach((s) => s.classList.add('kresli'));
         pozorovatel.unobserve(z.target);
       }
     });
   }, { threshold: 0.6 });
   document.querySelectorAll('.script').forEach((el) => {
     el.classList.add('ceka');
-    pozorovatel.observe(el);
+    pozorovatel.observe(el.parentElement);
   });
 }
