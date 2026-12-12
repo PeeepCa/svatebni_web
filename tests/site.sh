@@ -156,6 +156,17 @@ case "$1" in
     fi
     finish
     ;;
+  cernobila)
+    for v in "pozadi: #fff" "popredi: #111" "linka: #8a8a8a" "pas: #f4f4f4"; do
+      check "style.css defines --$v" grep -qiF -- "--$v" style.css
+    done
+    for v in krem text vinova svestkova; do
+      check "style.css no longer uses var(--$v)" bash -c "! grep -q 'var(--$v)' style.css"
+    done
+    check "style.css no longer uses the cream band #E8DFD4" bash -c "! grep -qi 'E8DFD4' style.css"
+    check "dress-code swatches still use the palette" grep -q 'var(--vinova)' index.html
+    finish
+    ;;
   *)
     echo "Unknown check: $1" >&2
     exit 2
