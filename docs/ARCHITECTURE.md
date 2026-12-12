@@ -1,30 +1,25 @@
 # Architecture
 
+Czech wedding site for Miška a Pepa on GitHub Pages.
+
 ## Directory layout
 ```
-CLAUDE.md              agent rules + constraints
-docs/ARCHITECTURE.md   system picture (<250 words)
-docs/TASKS.md          atomic tasks, each with files + verify command
-docs/PROGRAM.md        loop an agent runs unattended
-.claude/agents/        agent roles
-.claude/skills/        spec-writer, plan-tasks, bugfix-repro
-scripts/check.sh       template self-check
-scripts/wt-new.sh      create worktree + branch for a task
-scripts/wt-done.sh     verify, merge, remove worktree
-scripts/wt-drop.sh     discard a failed task worktree
-scripts/test-wt.sh     offline tests for the worktree scripts
+index.html             the whole site: one page, Czech, sections with nav anchors
+style.css              minimalist black/white look, serif caps + script accents
+script.js              countdown to the wedding date
+tests/site.sh          offline checks per task: `bash tests/site.sh <name>`
+CLAUDE.md, docs/, .claude/, scripts/   agent workflow (template)
 ```
 
 ## Core components
-- Rules (CLAUDE.md): the directives every agent follows.
-- Task list: single source of truth for state.
-- Agents: narrow roles; several read-only.
-- Skills: repeatable procedures (spec, plan, bugfix).
-- Worktree scripts: one task = one worktree = one branch `task/<id>`.
+- index.html: all section content.
+- style.css: layout, typography, mobile first.
+- script.js: countdown from `data-date`, ticks every second.
+- tests/site.sh: grep checks per section.
 
 ## Data flow
-idea -> triage -> researcher -> spec-writer -> plan-tasks (approved) -> wt-new -> tester
--> implementer -> qa -> documenter -> verify -> reviewer -> wt-done -> main -> deployer
+browser -> index.html -> style.css + script.js -> rendered page.
+RSVP later: link to Google Form -> Sheet guest list.
 
 ## Constraints
 - Bash and git only; no other dependencies.
@@ -35,4 +30,7 @@ idea -> triage -> researcher -> spec-writer -> plan-tasks (approved) -> wt-new -
 - Tasks whose `files:` lists overlap never run in parallel.
 - docs/TASKS.md is edited only on main.
 - Implementers never edit verify commands or their tests unless the task says so.
-- Project-specific constraints are added per project, never in the template.
+- Site is plain HTML, CSS and JS: no build step, no framework, no npm.
+- All visible text is Czech; `<html lang="cs">`.
+- Only external resource: Google Fonts.
+- No photos yet; the hero shows names only.

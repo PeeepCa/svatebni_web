@@ -10,6 +10,10 @@
 - A task is done only when its verify command passes. Then tick it in docs/TASKS.md.
 - To work through the task list, follow docs/PROGRAM.md. It starts the agents in .claude/agents/; this file asks you to use them.
 
+## Commands
+- Run: `python3 -m http.server 8000` (then open http://localhost:8000)
+- Test: `bash tests/site.sh <name>`
+
 ## Project Constraints
 - Bash and git only; no other dependencies.
 - Git 2.5+ (worktrees).
@@ -19,4 +23,7 @@
 - Tasks whose `files:` lists overlap never run in parallel.
 - docs/TASKS.md is edited only on main.
 - Implementers never edit verify commands or their tests unless the task says so.
-- Project-specific constraints are added per project, never in the template.
+- Site is plain HTML, CSS and JS: no build step, no framework, no npm.
+- All visible text is Czech; `<html lang="cs">`.
+- Only external resource: Google Fonts.
+- No photos yet; the hero shows names only.
