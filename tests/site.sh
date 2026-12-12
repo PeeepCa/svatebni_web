@@ -36,7 +36,7 @@ case "$1" in
     done
     check 'index.html has id="uvod"' grep -q 'id="uvod"' index.html
     check "index.html has <nav>" grep -q '<nav' index.html
-    for a in detaily pribeh dress-code faq rsvp; do
+    for a in detaily pribeh dress-code faq dary rsvp kontakt; do
       check "index.html has href=\"#$a\"" grep -q "href=\"#$a\"" index.html
     done
     for t in "Miška" "Pepa" "se berou" "19. června 2027" "GASK Kutná Hora"; do
