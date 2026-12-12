@@ -26,6 +26,6 @@
 - Site is plain HTML, CSS and JS: no build step, no framework, no npm.
 - All visible text is Czech; `<html lang="cs">`.
 - Only external resource: Google Fonts.
-- No photos yet; the hero shows names only.
+- The hero shows one photo (foto.jpg) beside the names.
 - Black and white look; the wedding palette (vínová, švestková, olivová, hnědá, prašná modrá) appears only in the dress code.
 - No guest data in this repo (it is public).
