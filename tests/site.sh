@@ -130,6 +130,10 @@ case "$1" in
     check "Code.gs neutralises formulas (prefixes ' to values starting with = + - @)" grep -qF '/^[=+\-@]/' apps-script/Code.gs
     finish
     ;;
+  kontakt)
+    check ".kontakty keeps auto side margins" grep -qE "^\.kontakty \{[^}]*margin: 1\.5rem auto;" style.css
+    finish
+    ;;
   *)
     echo "Unknown check: $1" >&2
     exit 2
