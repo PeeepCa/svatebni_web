@@ -27,3 +27,5 @@
 - All visible text is Czech; `<html lang="cs">`.
 - Only external resource: Google Fonts.
 - No photos yet; the hero shows names only.
+- Palette: cream background, vínová accent; švestková, olivová, hnědá, prašná modrá.
+- No guest data in this repo (it is public).

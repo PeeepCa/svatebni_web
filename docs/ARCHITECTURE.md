@@ -1,25 +1,24 @@
 # Architecture
 
-Czech wedding site for Miška a Pepa on GitHub Pages.
+Czech wedding site for Miška a Pepa (19. 6. 2027, GASK Kutná Hora) on GitHub Pages.
 
 ## Directory layout
 ```
-index.html             the whole site: one page, Czech, sections with nav anchors
-style.css              minimalist black/white look, serif caps + script accents
-script.js              countdown to the wedding date
-tests/site.sh          offline checks per task: `bash tests/site.sh <name>`
-CLAUDE.md, docs/, .claude/, scripts/   agent workflow (template)
+index.html             one Czech page, sections with nav anchors
+style.css              minimalist look, wedding palette
+script.js              countdown, RSVP form submit
+apps-script/Code.gs    Google Apps Script: RSVP -> guest Sheet
+tests/site.sh          grep checks: `bash tests/site.sh <name>`
+docs/palette.jpg       dress-code palette reference
+docs/, .claude/, scripts/   agent workflow
 ```
 
 ## Core components
-- index.html: all section content.
-- style.css: layout, typography, mobile first.
-- script.js: countdown from `data-date`, ticks every second.
-- tests/site.sh: grep checks per section.
+- script.js: countdown from `data-date`; posts RSVP to `data-endpoint`.
+- Guest Sheet (private): the guest database.
 
 ## Data flow
-browser -> index.html -> style.css + script.js -> rendered page.
-RSVP later: link to Google Form -> Sheet guest list.
+RSVP form -> Apps Script -> guest Sheet row.
 
 ## Constraints
 - Bash and git only; no other dependencies.
@@ -34,3 +33,5 @@ RSVP later: link to Google Form -> Sheet guest list.
 - All visible text is Czech; `<html lang="cs">`.
 - Only external resource: Google Fonts.
 - No photos yet; the hero shows names only.
+- Palette: cream background, vínová accent; švestková, olivová, hnědá, prašná modrá.
+- No guest data in this repo (it is public).
