@@ -146,10 +146,11 @@ case "$1" in
   animace)
     check "script.js uses IntersectionObserver" grep -q 'IntersectionObserver' script.js
     check "script.js selects .script words" grep -qE "querySelectorAll\(['\"]\.script['\"]\)" script.js
-    check "style.css has clip-path" grep -q 'clip-path' style.css
     check "style.css has prefers-reduced-motion" grep -q 'prefers-reduced-motion' style.css
-    check "style.css has hidden inset(0 100% 0 0)" grep -qF 'inset(0 100% 0 0)' style.css
-    check "style.css has revealed inset" grep -qE 'inset\(0( 0 0 0)?\)' style.css
+    check "style.css uses -webkit-mask-image (Safari)" grep -q -- '-webkit-mask-image' style.css
+    check "style.css uses unprefixed mask-image" grep -qE '(^|[^-])mask-image' style.css
+    check "style.css transitions mask-position" grep -qE 'transition:[^;]*mask-position' style.css
+    check "style.css no longer animates clip-path" bash -c '! grep -q "clip-path" style.css'
     if command -v node >/dev/null 2>&1; then
       check "script.js passes node --check" node --check script.js
     fi
