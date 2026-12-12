@@ -157,7 +157,7 @@ case "$1" in
     finish
     ;;
   cernobila)
-    for v in "pozadi: #fff" "popredi: #111" "linka: #8a8a8a" "pas: #f4f4f4"; do
+    for v in "pozadi: #fff" "popredi: #111" "linka: #666" "pas: #f4f4f4"; do
       check "style.css defines --$v" grep -qiF -- "--$v" style.css
     done
     for v in krem text vinova svestkova; do
