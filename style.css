@@ -102,7 +102,7 @@ a { color: var(--vinova); }
 .faq .cislo { color: var(--vinova); font-weight: 600; letter-spacing: .1em; margin-right: .8rem; font-size: 1rem; line-height: inherit; }
 .faq p { margin: 0 0 1rem 2.6rem; }
 #dary { background: #E8DFD4; }
-.kontakty { display: flex; gap: 2rem; justify-content: center; margin: 1.5rem 0; }
+.kontakty { display: flex; gap: 2rem; justify-content: center; margin: 1.5rem auto; }
 .kontakty h3 { text-transform: uppercase; font-weight: 400; letter-spacing: .12em; color: var(--vinova); }
 .zaver { font-size: 2rem; }
 @media (max-width: 600px) { .kontakty { flex-direction: column; gap: 0; } }
