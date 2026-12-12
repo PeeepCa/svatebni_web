@@ -91,6 +91,30 @@ case "$1" in
     check 'index.html has href="mailto:' grep -q 'href="mailto:' index.html
     finish
     ;;
+  rsvp)
+    check 'index.html has form id="rsvp-form"' grep -q '<form[^>]*id="rsvp-form"' index.html
+    check "rsvp-form has data-endpoint" grep -q '<form[^>]*data-endpoint=' index.html
+    check 'jmeno input is required' grep -qE '<input[^>]*name="jmeno"[^>]*required|<input[^>]*required[^>]*name="jmeno"' index.html
+    for v in ano ne; do
+      check "ucast radio value=$v" grep -qE "<input[^>]*type=\"radio\"[^>]*name=\"ucast\"[^>]*value=\"$v\"|<input[^>]*name=\"ucast\"[^>]*value=\"$v\"[^>]*type=\"radio\"|<input[^>]*value=\"$v\"[^>]*name=\"ucast\"" index.html
+    done
+    for n in pocet strava; do
+      check "index.html has name=\"$n\"" grep -q "name=\"$n\"" index.html
+    done
+    check "poznamka is textarea" grep -qE '<textarea[^>]*name="poznamka"' index.html
+    check 'rsvp-dekujeme exists and is hidden' grep -qE 'id="rsvp-dekujeme"[^>]*hidden|hidden[^>]*id="rsvp-dekujeme"' index.html
+    check 'index.html has id="rsvp"' grep -q 'id="rsvp"' index.html
+    r=$(grep -n 'id="rsvp"' index.html | head -1 | cut -d: -f1)
+    k=$(grep -n 'id="kontakt"' index.html | head -1 | cut -d: -f1)
+    check "#rsvp appears before #kontakt" test -n "$r" -a -n "$k" -a "${r:-0}" -lt "${k:-0}"
+    for t in 'dataset.endpoint' 'fetch(' 'rsvp-dekujeme'; do
+      check "script.js contains $t" grep -qF "$t" script.js
+    done
+    if command -v node >/dev/null 2>&1; then
+      check "node --check script.js" node --check script.js
+    fi
+    finish
+    ;;
   *)
     echo "Unknown check: $1" >&2
     exit 2

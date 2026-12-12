@@ -107,6 +107,24 @@
 <p>Největším darem pro nás bude, že tento den oslavíte s námi. Pokud nás přesto chcete obdarovat, budeme rádi za příspěvek na naši společnou cestu.</p>
 <p class="poznamka">Podrobnosti doplníme.</p>
 </section>
+<section id="rsvp">
+<h2><span class="script">Přijdete?</span> RSVP</h2>
+<p>Budeme moc rádi, když s námi tento den oslavíte. Dejte nám prosím vědět do 1. května 2027.</p>
+<form id="rsvp-form" data-endpoint="">
+<label>Jméno a příjmení <input type="text" name="jmeno" required></label>
+<fieldset>
+<legend>Přijdete?</legend>
+<label><input type="radio" name="ucast" value="ano" required> Ano, rádi přijdeme</label>
+<label><input type="radio" name="ucast" value="ne"> Bohužel nemůžeme</label>
+</fieldset>
+<label>Počet osob <input type="number" name="pocet" min="1" max="10" value="1"></label>
+<label>Strava a alergie <input type="text" name="strava" placeholder="např. vegetarián, bezlepková…"></label>
+<label>Poznámka <textarea name="poznamka" rows="3"></textarea></label>
+<button type="submit" class="tlacitko">Odeslat</button>
+<p id="rsvp-chyba" hidden></p>
+</form>
+<p id="rsvp-dekujeme" hidden>Děkujeme! Vaši odpověď jsme dostali.</p>
+</section>
 <section id="kontakt">
 <h2><span class="script">Kontakt</span></h2>
 <p>Máte otázku? Ozvěte se nám.</p>
