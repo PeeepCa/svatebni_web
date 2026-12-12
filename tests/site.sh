@@ -81,6 +81,16 @@ case "$1" in
     done
     finish
     ;;
+  faq)
+    check 'index.html has id="faq"' grep -q 'id="faq"' index.html
+    check "index.html has at least 4 <details" test "$(grep -c '<details' index.html)" -ge 4
+    check 'index.html has id="dary"' grep -q 'id="dary"' index.html
+    check "index.html has h2 with Dary/dary" grep -qE '<h2[^>]*>.*[Dd]ary' index.html
+    check 'index.html has id="kontakt"' grep -q 'id="kontakt"' index.html
+    check 'index.html has href="tel:' grep -q 'href="tel:' index.html
+    check 'index.html has href="mailto:' grep -q 'href="mailto:' index.html
+    finish
+    ;;
   *)
     echo "Unknown check: $1" >&2
     exit 2
