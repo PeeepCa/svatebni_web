@@ -69,6 +69,18 @@ case "$1" in
     check "index.html has at least 5 <li" test "$(grep -c '<li' index.html)" -ge 5
     finish
     ;;
+  dresscode)
+    check 'index.html has id="pribeh"' grep -q 'id="pribeh"' index.html
+    check 'index.html has text Náš příběh' grep -q 'Náš příběh' index.html
+    check 'index.html has id="dress-code"' grep -q 'id="dress-code"' index.html
+    for t in "Vínová" "Švestková" "Olivová" "Hnědá" "Prašná modrá" "bílé"; do
+      check "index.html has text $t" grep -q "$t" index.html
+    done
+    for v in vinova svestkova olivova hneda modra; do
+      check "swatch uses var(--$v)" grep -qF "var(--$v)" index.html style.css
+    done
+    finish
+    ;;
   *)
     echo "Unknown check: $1" >&2
     exit 2

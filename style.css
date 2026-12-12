@@ -81,3 +81,13 @@ h2 {
 .harmonogram .cas { display: block; color: var(--vinova); font-weight: 600; letter-spacing: .1em; }
 .poznamka { font-style: italic; color: var(--svestkova); }
 a { color: var(--vinova); }
+
+#pribeh { background: #E8DFD4; }
+.paleta { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-top: 2rem; max-width: 760px; }
+.paleta > div { display: flex; flex-direction: column; align-items: center; width: 130px; }
+.vzorek { width: 90px; height: 90px; border-radius: 50%; margin-bottom: .6rem; }
+.nazev { text-transform: uppercase; letter-spacing: .15em; font-size: .85rem; }
+.paleta em { color: var(--svestkova); }
+.tipy { list-style: none; padding: 0; margin-top: 3rem; }
+.tipy li { padding: .4rem 0; }
+.tipy li::before { content: "✓ "; color: var(--vinova); }
